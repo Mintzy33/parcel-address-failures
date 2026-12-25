@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parcel-address-failures"
+version = "1.0.0"
+description = "Python evaluator harness for the parcel-address-failures taxonomy and synthetic benchmark."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Alex Chicilo" }]
+dependencies = [
+  "jsonschema>=4.23",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+parcel-address-failures = "parcel_address_failures.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["parcel_address_failures*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

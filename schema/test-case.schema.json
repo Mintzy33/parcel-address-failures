@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Mintzy33/parcel-address-failures/schema/test-case.schema.json",
+  "title": "Parcel address failure synthetic benchmark suite",
+  "description": "Synthetic test cases for the 12-class parcel-address failure taxonomy. All street numbers, parcel IDs, APNs, counties, and place names in a conforming suite are fictional.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "title", "synthetic_notice", "cases"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 8
+    },
+    "synthetic_notice": {
+      "type": "string",
+      "minLength": 40
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 60,
+      "items": { "$ref": "#/$defs/testCase" }
+    }
+  },
+  "$defs": {
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "resolved_to_parcels",
+        "unresolved_unaddressed",
+        "rejected_mailing_address",
+        "ambiguous_needs_parcel_key",
+        "stale_address_superseded"
+      ]
+    },
+    "adapterOutcome": {
+      "type": "string",
+      "enum": [
+        "resolved_to_parcels",
+        "unresolved_unaddressed",
+        "rejected_mailing_address",
+        "ambiguous_needs_parcel_key",
+        "stale_address_superseded",
+        "street_geocode",
+        "unresolved"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "parcelId": {
+      "type": "string",
+      "pattern": "^SYN-[0-9]{2}-[0-9]{3}-[0-9]{6}$"
+    },
+    "apn": {
+      "type": "string",
+      "pattern": "^SYN-[0-9]{2}-[0-9]{3}-[0-9]{6}$"
+    },
+    "testCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "failure_mode_id",
+        "address_strings",
+        "county",
+        "state",
+        "expected_outcome",
+        "expected_parcel_ids",
+        "resolution_notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^SYN-FM(0[1-9]|1[0-2])-[0-9]{2}$"
+        },
+        "failure_mode_id": {
+          "type": "string",
+          "pattern": "^FM-(0[1-9]|1[0-2])$"
+        },
+        "address_strings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          }
+        },
+        "county": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "state": { "$ref": "#/$defs/state" },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "zip": {
+              "type": "string",
+              "pattern": "^999[0-9]{2}$"
+            },
+            "postal_city": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "situs_city": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "known_apn": { "$ref": "#/$defs/apn" },
+            "mailing_address": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "legal_description": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 240
+            },
+            "related_parcel_ids": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/parcelId" }
+            },
+            "superseded_address": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            },
+            "current_situs_address": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          }
+        },
+        "expected_outcome": { "$ref": "#/$defs/outcome" },
+        "expected_parcel_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/parcelId" }
+        },
+        "resolution_notes": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 500
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "parcel-address-failures",
+  "version": "1.0.0",
+  "description": "TypeScript evaluator harness for the parcel-address-failures taxonomy and synthetic benchmark.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "parcel-address-failures": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "npm run build && node dist/src/cli.js validate",
+    "bench": "npm run build && node dist/src/cli.js bench",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

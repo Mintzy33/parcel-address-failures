@@ -1,0 +1,1362 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Synthetic benchmark cases for the 12 parcel-address failure modes",
+  "synthetic_notice": "Every street number, parcel ID, APN, ZIP, county, and place name in this suite is fictional. ZIPs use the unused 999xx block. Parcel IDs use the SYN- prefix. Do not treat any record as a real person, address, or account.",
+  "cases": [
+    {
+      "id": "SYN-FM01-01",
+      "failure_mode_id": "FM-01",
+      "address_strings": [
+        "91014 County Road 18, Westmere, CO 99901",
+        "91014 CO-18, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-000014"
+      ],
+      "resolution_notes": "County Road 18 and CO-18 are aliases for the same Westmere situs. Resolve to the parcel, not by street-token equality.",
+      "context": {
+        "zip": "99901",
+        "situs_city": "Westmere",
+        "known_apn": "SYN-08-901-000014"
+      }
+    },
+    {
+      "id": "SYN-FM01-02",
+      "failure_mode_id": "FM-01",
+      "address_strings": [
+        "91088 CR 42, Elkbench, WY 99903",
+        "91088 State Highway 42, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-000088"
+      ],
+      "resolution_notes": "CR 42 and State Highway 42 name the same Tallpine road. A naive matcher that keeps only one primary name will miss the parcel.",
+      "context": {
+        "zip": "99903",
+        "known_apn": "SYN-56-901-000088"
+      }
+    },
+    {
+      "id": "SYN-FM01-03",
+      "failure_mode_id": "FM-01",
+      "address_strings": [
+        "91120 County Road 7, Redmesa, MT 99905",
+        "91120 SH-7, Redmesa, MT 99905",
+        "91120 Highway 7, Redmesa, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-000120"
+      ],
+      "resolution_notes": "Three alias strings identify one Redbench parcel. Collapse aliases after the APN is known.",
+      "context": {
+        "zip": "99905",
+        "known_apn": "SYN-30-901-000120"
+      }
+    },
+    {
+      "id": "SYN-FM01-04",
+      "failure_mode_id": "FM-01",
+      "address_strings": [
+        "91041 County Road 23, Dryfork, UT 99907",
+        "91041 UT-23, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-000041"
+      ],
+      "resolution_notes": "UT-23 is the state-route alias of County Road 23 at this Dryfork situs. Street-name equality fails; parcel identity holds.",
+      "context": {
+        "zip": "99907",
+        "known_apn": "SYN-49-901-000041"
+      }
+    },
+    {
+      "id": "SYN-FM01-05",
+      "failure_mode_id": "FM-01",
+      "address_strings": [
+        "91205 CR 9, Highmesa, NM 99909",
+        "91205 NM-9, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-000205"
+      ],
+      "resolution_notes": "CR 9 and NM-9 are dual names on the Highmesa segment that contains this parcel.",
+      "context": {
+        "zip": "99909",
+        "known_apn": "SYN-35-901-000205"
+      }
+    },
+    {
+      "id": "SYN-FM01-06",
+      "failure_mode_id": "FM-01",
+      "address_strings": [
+        "91063 County Road 14, Cedarcut, ID 99911",
+        "91063 ID-14, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-000063"
+      ],
+      "resolution_notes": "Cedarcut County Road 14 and ID-14 are aliases. Resolve through the parcel road graph.",
+      "context": {
+        "zip": "99911",
+        "known_apn": "SYN-16-901-000063"
+      }
+    },
+    {
+      "id": "SYN-FM02-01",
+      "failure_mode_id": "FM-02",
+      "address_strings": [
+        "91022 Elkhorn Ridge Road, Larkhollow, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-000022"
+      ],
+      "resolution_notes": "Larkhollow is a vanity city. ZIP 99901 and the parcel sit in unincorporated Westmere County, not inside Larkhollow.",
+      "context": {
+        "zip": "99901",
+        "postal_city": "Larkhollow",
+        "situs_city": "Westmere",
+        "known_apn": "SYN-08-901-000022"
+      }
+    },
+    {
+      "id": "SYN-FM02-02",
+      "failure_mode_id": "FM-02",
+      "address_strings": [
+        "91107 Pine Bench Lane, Windgap, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-000107"
+      ],
+      "resolution_notes": "Windgap is the postal vanity city. The situs parcel is in Tallpine County outside Windgap municipal limits.",
+      "context": {
+        "zip": "99903",
+        "postal_city": "Windgap",
+        "situs_city": "Elkbench",
+        "known_apn": "SYN-56-901-000107"
+      }
+    },
+    {
+      "id": "SYN-FM02-03",
+      "failure_mode_id": "FM-02",
+      "address_strings": [
+        "91055 Stone Creek Road, Redmesa, MT 99906"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-000055"
+      ],
+      "resolution_notes": "The city line says Redmesa, but ZIP 99906 is the Stonebench rural office. Trust ZIP and county over the vanity city.",
+      "context": {
+        "zip": "99906",
+        "postal_city": "Redmesa",
+        "situs_city": "Stonebench",
+        "known_apn": "SYN-30-901-000055"
+      }
+    },
+    {
+      "id": "SYN-FM02-04",
+      "failure_mode_id": "FM-02",
+      "address_strings": [
+        "91218 Cabinridge Drive, Mesa Junction, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-000218"
+      ],
+      "resolution_notes": "Mesa Junction is a vanity city used for recognition. The parcel is unincorporated Dryfork County.",
+      "context": {
+        "zip": "99907",
+        "postal_city": "Mesa Junction",
+        "situs_city": "Dryfork",
+        "known_apn": "SYN-49-901-000218"
+      }
+    },
+    {
+      "id": "SYN-FM02-05",
+      "failure_mode_id": "FM-02",
+      "address_strings": [
+        "91090 Highmesa Ranch Road, Highmesa, NM 99910"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-000090"
+      ],
+      "resolution_notes": "ZIP 99910 routes to a different Highmesa County office than the vanity city token implies. Bind the parcel by ZIP and APN.",
+      "context": {
+        "zip": "99910",
+        "postal_city": "Highmesa",
+        "situs_city": "Highmesa",
+        "known_apn": "SYN-35-901-000090"
+      }
+    },
+    {
+      "id": "SYN-FM02-06",
+      "failure_mode_id": "FM-02",
+      "address_strings": [
+        "91144 Cedar Bench Road, Cedarcut, ID 99912"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-000144"
+      ],
+      "resolution_notes": "Cedarcut is used as a vanity city on mail, while ZIP 99912 serves the unincorporated bench. Resolve to the county parcel.",
+      "context": {
+        "zip": "99912",
+        "postal_city": "Cedarcut",
+        "situs_city": "Cedarcut",
+        "known_apn": "SYN-16-901-000144"
+      }
+    },
+    {
+      "id": "SYN-FM03-01",
+      "failure_mode_id": "FM-03",
+      "address_strings": [
+        "91001 Westmere Ranch Road, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-000301",
+        "SYN-08-901-000302",
+        "SYN-08-901-000303"
+      ],
+      "resolution_notes": "One ranch situs covers three current APNs. Returning a single point drops sibling parcels.",
+      "context": {
+        "zip": "99901",
+        "related_parcel_ids": [
+          "SYN-08-901-000301",
+          "SYN-08-901-000302",
+          "SYN-08-901-000303"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM03-02",
+      "failure_mode_id": "FM-03",
+      "address_strings": [
+        "91002 Tallpine Hay Meadow, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-000311",
+        "SYN-56-901-000312"
+      ],
+      "resolution_notes": "The hay-meadow account address spans two Tallpine parcels. Parcel-first resolution returns both APNs.",
+      "context": {
+        "zip": "99903",
+        "related_parcel_ids": [
+          "SYN-56-901-000311",
+          "SYN-56-901-000312"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM03-03",
+      "failure_mode_id": "FM-03",
+      "address_strings": [
+        "91003 Redbench Home Place, Stonebench, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-000321",
+        "SYN-30-901-000322",
+        "SYN-30-901-000323",
+        "SYN-30-901-000324"
+      ],
+      "resolution_notes": "The home-place label is an operating tract of four APNs. A rooftop geocode is not a complete resolution.",
+      "context": {
+        "zip": "99905",
+        "related_parcel_ids": [
+          "SYN-30-901-000321",
+          "SYN-30-901-000322",
+          "SYN-30-901-000323",
+          "SYN-30-901-000324"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM03-04",
+      "failure_mode_id": "FM-03",
+      "address_strings": [
+        "91004 Dryfork Orchard Lane, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-000331",
+        "SYN-49-901-000332"
+      ],
+      "resolution_notes": "Orchard Lane 91004 is the account situs for two orchard parcels. Return both.",
+      "context": {
+        "zip": "99907",
+        "related_parcel_ids": [
+          "SYN-49-901-000331",
+          "SYN-49-901-000332"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM03-05",
+      "failure_mode_id": "FM-03",
+      "address_strings": [
+        "91005 Highmesa Grazing Tract, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-000341",
+        "SYN-35-901-000342",
+        "SYN-35-901-000343"
+      ],
+      "resolution_notes": "The grazing tract uses one situs string for three assessment parcels.",
+      "context": {
+        "zip": "99909",
+        "related_parcel_ids": [
+          "SYN-35-901-000341",
+          "SYN-35-901-000342",
+          "SYN-35-901-000343"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM03-06",
+      "failure_mode_id": "FM-03",
+      "address_strings": [
+        "91006 Cedarcut Timber Camp, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-000351",
+        "SYN-16-901-000352"
+      ],
+      "resolution_notes": "Timber Camp is a two-parcel holding under one camp address. Resolve the tract, not a single interpolated point.",
+      "context": {
+        "zip": "99911",
+        "related_parcel_ids": [
+          "SYN-16-901-000351",
+          "SYN-16-901-000352"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM04-01",
+      "failure_mode_id": "FM-04",
+      "address_strings": [
+        "Vacant land, County Road 18, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "unresolved_unaddressed",
+      "expected_parcel_ids": [
+        "SYN-08-901-000401"
+      ],
+      "resolution_notes": "The vacant Westmere parcel has an APN and no assigned street number. Do not interpolate a neighbor number.",
+      "context": {
+        "zip": "99901",
+        "known_apn": "SYN-08-901-000401",
+        "legal_description": "SYN Lot 12, Westmere Bench Filing 3"
+      }
+    },
+    {
+      "id": "SYN-FM04-02",
+      "failure_mode_id": "FM-04",
+      "address_strings": [
+        "0 County Road 42, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "unresolved_unaddressed",
+      "expected_parcel_ids": [
+        "SYN-56-901-000402"
+      ],
+      "resolution_notes": "House number 0 is a placeholder for an unaddressed Tallpine new build. Keep street-level resolution open and key the APN.",
+      "context": {
+        "zip": "99903",
+        "known_apn": "SYN-56-901-000402"
+      }
+    },
+    {
+      "id": "SYN-FM04-03",
+      "failure_mode_id": "FM-04",
+      "address_strings": [
+        "TBD Highway 7, Redmesa, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "unresolved_unaddressed",
+      "expected_parcel_ids": [
+        "SYN-30-901-000403"
+      ],
+      "resolution_notes": "TBD marks a Redbench parcel awaiting address assignment. A road-centroid geocode is not a situs.",
+      "context": {
+        "zip": "99905",
+        "known_apn": "SYN-30-901-000403"
+      }
+    },
+    {
+      "id": "SYN-FM04-04",
+      "failure_mode_id": "FM-04",
+      "address_strings": [
+        "New construction, Dryfork Mesa Road, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "unresolved_unaddressed",
+      "expected_parcel_ids": [
+        "SYN-49-901-000404"
+      ],
+      "resolution_notes": "The Dryfork new build is on the assessment roll before a street number exists. Identify by APN only.",
+      "context": {
+        "zip": "99907",
+        "known_apn": "SYN-49-901-000404",
+        "legal_description": "SYN Parcel B, Dryfork Mesa Minor Subdivision"
+      }
+    },
+    {
+      "id": "SYN-FM04-05",
+      "failure_mode_id": "FM-04",
+      "address_strings": [
+        "Unaddressed parcel, Highmesa Ranch Road, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "unresolved_unaddressed",
+      "expected_parcel_ids": [
+        "SYN-35-901-000405"
+      ],
+      "resolution_notes": "Highmesa lists this vacant tract with no situs number. Inventing 91000 or snapping to a neighbor is a failure.",
+      "context": {
+        "zip": "99909",
+        "known_apn": "SYN-35-901-000405"
+      }
+    },
+    {
+      "id": "SYN-FM04-06",
+      "failure_mode_id": "FM-04",
+      "address_strings": [
+        "Lot only, Cedarcut Bench Road, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "unresolved_unaddressed",
+      "expected_parcel_ids": [
+        "SYN-16-901-000406"
+      ],
+      "resolution_notes": "Cedarcut has recorded the lot and not yet issued a street address. Remain unresolved at street level.",
+      "context": {
+        "zip": "99911",
+        "known_apn": "SYN-16-901-000406",
+        "legal_description": "SYN Lot 8, Cedarcut Bench"
+      }
+    },
+    {
+      "id": "SYN-FM05-01",
+      "failure_mode_id": "FM-05",
+      "address_strings": [
+        "PO Box 91014, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "rejected_mailing_address",
+      "expected_parcel_ids": [],
+      "resolution_notes": "PO Box 91014 is a mailing point at the Westmere post office. Reject it as situs and require a parcel key.",
+      "context": {
+        "zip": "99901",
+        "mailing_address": "PO Box 91014, Westmere, CO 99901"
+      }
+    },
+    {
+      "id": "SYN-FM05-02",
+      "failure_mode_id": "FM-05",
+      "address_strings": [
+        "P.O. Box 91088, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "rejected_mailing_address",
+      "expected_parcel_ids": [],
+      "resolution_notes": "The Tallpine PO Box geocodes to the Elkbench post office, not to any insured parcel.",
+      "context": {
+        "zip": "99903",
+        "mailing_address": "P.O. Box 91088, Elkbench, WY 99903"
+      }
+    },
+    {
+      "id": "SYN-FM05-03",
+      "failure_mode_id": "FM-05",
+      "address_strings": [
+        "PO Box 91120, Stonebench, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "rejected_mailing_address",
+      "expected_parcel_ids": [],
+      "resolution_notes": "A Redbench PO Box is a delivery address. Location attributes must wait for a situs or APN.",
+      "context": {
+        "zip": "99905",
+        "mailing_address": "PO Box 91120, Stonebench, MT 99905"
+      }
+    },
+    {
+      "id": "SYN-FM05-04",
+      "failure_mode_id": "FM-05",
+      "address_strings": [
+        "RR 2 Box 91041, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "rejected_mailing_address",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Rural route box 91041 is a mailing identifier. It is not a Dryfork situs address.",
+      "context": {
+        "zip": "99907",
+        "mailing_address": "RR 2 Box 91041, Dryfork, UT 99907"
+      }
+    },
+    {
+      "id": "SYN-FM05-05",
+      "failure_mode_id": "FM-05",
+      "address_strings": [
+        "PO Box 91205, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "rejected_mailing_address",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Highmesa PO Box 91205 resolves to the ZIP centroid or post office. Reject mailing-only input.",
+      "context": {
+        "zip": "99909",
+        "mailing_address": "PO Box 91205, Highmesa, NM 99909"
+      }
+    },
+    {
+      "id": "SYN-FM05-06",
+      "failure_mode_id": "FM-05",
+      "address_strings": [
+        "PO Box 91063, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "rejected_mailing_address",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Cedarcut PO Box 91063 cannot stand in for the cabin parcel. Require APN or situs.",
+      "context": {
+        "zip": "99911",
+        "mailing_address": "PO Box 91063, Cedarcut, ID 99911"
+      }
+    },
+    {
+      "id": "SYN-FM06-01",
+      "failure_mode_id": "FM-06",
+      "address_strings": [
+        "Lot 4 Block 2 Westmere Bench, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-000604"
+      ],
+      "resolution_notes": "Lot 4 Block 2 is a legal-description key, not house number 4. Join to the Westmere assessment parcel.",
+      "context": {
+        "zip": "99901",
+        "legal_description": "Lot 4 Block 2, Westmere Bench",
+        "known_apn": "SYN-08-901-000604"
+      }
+    },
+    {
+      "id": "SYN-FM06-02",
+      "failure_mode_id": "FM-06",
+      "address_strings": [
+        "N1/2 of SW1/4 Section 18 T12N R74W, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-000618"
+      ],
+      "resolution_notes": "The PLSS fraction locates the Tallpine parcel. Dropping N1/2 or SW1/4 collapses distinct aliquot parts.",
+      "context": {
+        "zip": "99903",
+        "legal_description": "N1/2 of SW1/4 Section 18 T12N R74W",
+        "known_apn": "SYN-56-901-000618"
+      }
+    },
+    {
+      "id": "SYN-FM06-03",
+      "failure_mode_id": "FM-06",
+      "address_strings": [
+        "Lot 11, Redbench Cabin Filing, Stonebench, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-000611"
+      ],
+      "resolution_notes": "Lot 11 of the Redbench Cabin Filing is not street number 11. Resolve by lot and filing.",
+      "context": {
+        "zip": "99905",
+        "legal_description": "Lot 11, Redbench Cabin Filing",
+        "known_apn": "SYN-30-901-000611"
+      }
+    },
+    {
+      "id": "SYN-FM06-04",
+      "failure_mode_id": "FM-06",
+      "address_strings": [
+        "SE1/4 of NE1/4 Section 9 T3S R2E, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-000609"
+      ],
+      "resolution_notes": "The Dryfork aliquot description is the location key. A street parser that ignores fractions will miss the parcel.",
+      "context": {
+        "zip": "99907",
+        "legal_description": "SE1/4 of NE1/4 Section 9 T3S R2E",
+        "known_apn": "SYN-49-901-000609"
+      }
+    },
+    {
+      "id": "SYN-FM06-05",
+      "failure_mode_id": "FM-06",
+      "address_strings": [
+        "Lot 7 Block 1 Highmesa Tract, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-000607"
+      ],
+      "resolution_notes": "Lot 7 Block 1 must stay a lot-block key. Coercing it to 7 Highmesa Tract Road is incorrect.",
+      "context": {
+        "zip": "99909",
+        "legal_description": "Lot 7 Block 1, Highmesa Tract",
+        "known_apn": "SYN-35-901-000607"
+      }
+    },
+    {
+      "id": "SYN-FM06-06",
+      "failure_mode_id": "FM-06",
+      "address_strings": [
+        "W1/2 of Lot 3 Cedarcut Bench, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-000603"
+      ],
+      "resolution_notes": "The west half of Lot 3 is a distinct Cedarcut parcel from the east half. Keep the fraction.",
+      "context": {
+        "zip": "99911",
+        "legal_description": "W1/2 of Lot 3, Cedarcut Bench",
+        "known_apn": "SYN-16-901-000603"
+      }
+    },
+    {
+      "id": "SYN-FM07-01",
+      "failure_mode_id": "FM-07",
+      "address_strings": [
+        "90814 Old Bench Road, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "stale_address_superseded",
+      "expected_parcel_ids": [
+        "SYN-08-901-000701"
+      ],
+      "resolution_notes": "90814 Old Bench Road was retired after a Westmere readdress. The current situs is 91014 County Road 18 on the successor parcel.",
+      "context": {
+        "zip": "99901",
+        "superseded_address": "90814 Old Bench Road, Westmere, CO 99901",
+        "current_situs_address": "91014 County Road 18, Westmere, CO 99901",
+        "known_apn": "SYN-08-901-000701"
+      }
+    },
+    {
+      "id": "SYN-FM07-02",
+      "failure_mode_id": "FM-07",
+      "address_strings": [
+        "90788 County Road 42, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "stale_address_superseded",
+      "expected_parcel_ids": [
+        "SYN-56-901-000702",
+        "SYN-56-901-000703"
+      ],
+      "resolution_notes": "The Tallpine parent parcel split. The old situs now maps to two successor APNs that a stale roll still lists as one.",
+      "context": {
+        "zip": "99903",
+        "superseded_address": "90788 County Road 42, Elkbench, WY 99903",
+        "current_situs_address": "91088 County Road 42, Elkbench, WY 99903",
+        "related_parcel_ids": [
+          "SYN-56-901-000702",
+          "SYN-56-901-000703"
+        ]
+      }
+    },
+    {
+      "id": "SYN-FM07-03",
+      "failure_mode_id": "FM-07",
+      "address_strings": [
+        "90620 Highway 7, Redmesa, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "stale_address_superseded",
+      "expected_parcel_ids": [
+        "SYN-30-901-000704"
+      ],
+      "resolution_notes": "Redbench reassigned the highway number after a range correction. The prior roll string is stale.",
+      "context": {
+        "zip": "99905",
+        "superseded_address": "90620 Highway 7, Redmesa, MT 99905",
+        "current_situs_address": "91120 Highway 7, Redmesa, MT 99905",
+        "known_apn": "SYN-30-901-000704"
+      }
+    },
+    {
+      "id": "SYN-FM07-04",
+      "failure_mode_id": "FM-07",
+      "address_strings": [
+        "90541 Dryfork Mesa Road, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "stale_address_superseded",
+      "expected_parcel_ids": [
+        "SYN-49-901-000705"
+      ],
+      "resolution_notes": "A Dryfork merge retired 90541. Consumers still caching last year roll will attach attributes to a dead situs.",
+      "context": {
+        "zip": "99907",
+        "superseded_address": "90541 Dryfork Mesa Road, Dryfork, UT 99907",
+        "current_situs_address": "91041 Dryfork Mesa Road, Dryfork, UT 99907",
+        "known_apn": "SYN-49-901-000705"
+      }
+    },
+    {
+      "id": "SYN-FM07-05",
+      "failure_mode_id": "FM-07",
+      "address_strings": [
+        "90405 Highmesa Ranch Road, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "stale_address_superseded",
+      "expected_parcel_ids": [
+        "SYN-35-901-000706"
+      ],
+      "resolution_notes": "Highmesa addressing lagged the recorded plat. The submitted number is the pre-plat situs.",
+      "context": {
+        "zip": "99909",
+        "superseded_address": "90405 Highmesa Ranch Road, Highmesa, NM 99909",
+        "current_situs_address": "91205 Highmesa Ranch Road, Highmesa, NM 99909",
+        "known_apn": "SYN-35-901-000706"
+      }
+    },
+    {
+      "id": "SYN-FM07-06",
+      "failure_mode_id": "FM-07",
+      "address_strings": [
+        "90363 Cedarcut Bench Road, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "stale_address_superseded",
+      "expected_parcel_ids": [
+        "SYN-16-901-000707"
+      ],
+      "resolution_notes": "Cedarcut issued a new situs after the cabin was completed. The old roll address must be marked superseded.",
+      "context": {
+        "zip": "99911",
+        "superseded_address": "90363 Cedarcut Bench Road, Cedarcut, ID 99911",
+        "current_situs_address": "91063 Cedarcut Bench Road, Cedarcut, ID 99911",
+        "known_apn": "SYN-16-901-000707"
+      }
+    },
+    {
+      "id": "SYN-FM08-01",
+      "failure_mode_id": "FM-08",
+      "address_strings": [
+        "91031 Juniper Spur, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-000801"
+      ],
+      "resolution_notes": "Juniper Spur is a private drive off County Road 18. Snapping to the county road misses the Westmere parcel.",
+      "context": {
+        "zip": "99901",
+        "known_apn": "SYN-08-901-000801"
+      }
+    },
+    {
+      "id": "SYN-FM08-02",
+      "failure_mode_id": "FM-08",
+      "address_strings": [
+        "91072 Elkbench Access Easement, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-000802"
+      ],
+      "resolution_notes": "The only situs name is an access easement absent from the public street list.",
+      "context": {
+        "zip": "99903",
+        "known_apn": "SYN-56-901-000802"
+      }
+    },
+    {
+      "id": "SYN-FM08-03",
+      "failure_mode_id": "FM-08",
+      "address_strings": [
+        "91111 Stonebench Private Lane, Stonebench, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-000803"
+      ],
+      "resolution_notes": "Stonebench Private Lane is unnamed in TIGER-style networks. Match the parcel access geometry.",
+      "context": {
+        "zip": "99905",
+        "known_apn": "SYN-30-901-000803"
+      }
+    },
+    {
+      "id": "SYN-FM08-04",
+      "failure_mode_id": "FM-08",
+      "address_strings": [
+        "91048 Mesa Draw Drive, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-000804"
+      ],
+      "resolution_notes": "Mesa Draw Drive is a privately maintained drive. A nearest-highway snap is a failed resolution.",
+      "context": {
+        "zip": "99907",
+        "known_apn": "SYN-49-901-000804"
+      }
+    },
+    {
+      "id": "SYN-FM08-05",
+      "failure_mode_id": "FM-08",
+      "address_strings": [
+        "91222 Rimrock Easement Road, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-000805"
+      ],
+      "resolution_notes": "Rimrock Easement Road serves one Highmesa parcel and is not a public county road.",
+      "context": {
+        "zip": "99909",
+        "known_apn": "SYN-35-901-000805"
+      }
+    },
+    {
+      "id": "SYN-FM08-06",
+      "failure_mode_id": "FM-08",
+      "address_strings": [
+        "91077 Cedarcut Shared Drive, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-000806"
+      ],
+      "resolution_notes": "The shared drive carries the situs number. Public-road geocoding lands on Cedarcut Bench Road instead.",
+      "context": {
+        "zip": "99911",
+        "known_apn": "SYN-16-901-000806"
+      }
+    },
+    {
+      "id": "SYN-FM09-01",
+      "failure_mode_id": "FM-09",
+      "address_strings": [
+        "91015 N County Road 5, Westmere, CO 99901",
+        "91015 County Road 5 N, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-000901"
+      ],
+      "resolution_notes": "Westmere stores the directional as both prefix and suffix. Both strings are the north segment parcel.",
+      "context": {
+        "zip": "99901",
+        "known_apn": "SYN-08-901-000901"
+      }
+    },
+    {
+      "id": "SYN-FM09-02",
+      "failure_mode_id": "FM-09",
+      "address_strings": [
+        "91029 County Road 5, Elkbench, WY 99903",
+        "91029 S County Road 5, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-000902"
+      ],
+      "resolution_notes": "Dropping the south prefix collapses the Tallpine north and south segments of County Road 5.",
+      "context": {
+        "zip": "99903",
+        "known_apn": "SYN-56-901-000902"
+      }
+    },
+    {
+      "id": "SYN-FM09-03",
+      "failure_mode_id": "FM-09",
+      "address_strings": [
+        "91108 E County Road 12, Redmesa, MT 99905",
+        "91108 County Road 12 East, Redmesa, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-000903"
+      ],
+      "resolution_notes": "East is stored as a prefix in one Redbench system and as a suffix in another.",
+      "context": {
+        "zip": "99905",
+        "known_apn": "SYN-30-901-000903"
+      }
+    },
+    {
+      "id": "SYN-FM09-04",
+      "failure_mode_id": "FM-09",
+      "address_strings": [
+        "91036 W Dryfork Mesa Road, Dryfork, UT 99907",
+        "91036 Dryfork Mesa Road W, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-000904"
+      ],
+      "resolution_notes": "The west directional drifted from prefix to suffix after a Dryfork range edit.",
+      "context": {
+        "zip": "99907",
+        "known_apn": "SYN-49-901-000904"
+      }
+    },
+    {
+      "id": "SYN-FM09-05",
+      "failure_mode_id": "FM-09",
+      "address_strings": [
+        "91211 N Highmesa Ranch Road, Highmesa, NM 99909",
+        "91211 Highmesa Ranch Road, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-000905"
+      ],
+      "resolution_notes": "Highmesa omitted the north prefix on one extract. The parcel sits on the north segment only.",
+      "context": {
+        "zip": "99909",
+        "known_apn": "SYN-35-901-000905"
+      }
+    },
+    {
+      "id": "SYN-FM09-06",
+      "failure_mode_id": "FM-09",
+      "address_strings": [
+        "91058 County Road 8 S, Cedarcut, ID 99911",
+        "91058 S County Road 8, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-000906"
+      ],
+      "resolution_notes": "Cedarcut swapped suffix and prefix forms of the south directional. Confirm the parcel segment.",
+      "context": {
+        "zip": "99911",
+        "known_apn": "SYN-16-901-000906"
+      }
+    },
+    {
+      "id": "SYN-FM10-01",
+      "failure_mode_id": "FM-10",
+      "address_strings": [
+        "91019 County Line Road, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-001001"
+      ],
+      "resolution_notes": "APN SYN-08-901-001001 crosses the Westmere and Tallpine county line. Keep both jurisdictions on the parcel.",
+      "context": {
+        "zip": "99901",
+        "known_apn": "SYN-08-901-001001"
+      }
+    },
+    {
+      "id": "SYN-FM10-02",
+      "failure_mode_id": "FM-10",
+      "address_strings": [
+        "91027 Elkbench City Limits Road, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-001002"
+      ],
+      "resolution_notes": "The Tallpine parcel straddles Elkbench municipal limits. A city-string join assigns only one side.",
+      "context": {
+        "zip": "99903",
+        "known_apn": "SYN-56-901-001002"
+      }
+    },
+    {
+      "id": "SYN-FM10-03",
+      "failure_mode_id": "FM-10",
+      "address_strings": [
+        "91133 ZIP Line Road, Redmesa, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-001003"
+      ],
+      "resolution_notes": "The Redbench parcel intersects ZIP 99905 and ZIP 99906. A single geocoded point picks one ZIP.",
+      "context": {
+        "zip": "99905",
+        "known_apn": "SYN-30-901-001003"
+      }
+    },
+    {
+      "id": "SYN-FM10-04",
+      "failure_mode_id": "FM-10",
+      "address_strings": [
+        "91044 Dryfork County Line Lane, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-001004"
+      ],
+      "resolution_notes": "This Dryfork APN extends across the county boundary. Resolve the polygon, not the city token.",
+      "context": {
+        "zip": "99907",
+        "known_apn": "SYN-49-901-001004"
+      }
+    },
+    {
+      "id": "SYN-FM10-05",
+      "failure_mode_id": "FM-10",
+      "address_strings": [
+        "91208 Highmesa Limit Road, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-001005"
+      ],
+      "resolution_notes": "The Highmesa parcel straddles an incorporated limit. Jurisdiction attributes must follow the polygon.",
+      "context": {
+        "zip": "99909",
+        "known_apn": "SYN-35-901-001005"
+      }
+    },
+    {
+      "id": "SYN-FM10-06",
+      "failure_mode_id": "FM-10",
+      "address_strings": [
+        "91066 Cedarcut Boundary Road, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-001006"
+      ],
+      "resolution_notes": "Cedarcut APN SYN-16-901-001006 crosses a ZIP boundary. Do not assign the parcel from one rooftop point.",
+      "context": {
+        "zip": "99911",
+        "known_apn": "SYN-16-901-001006"
+      }
+    },
+    {
+      "id": "SYN-FM11-01",
+      "failure_mode_id": "FM-11",
+      "address_strings": [
+        "Elkhorn Cabin Tract Lot 14, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-08-901-001101"
+      ],
+      "resolution_notes": "Elkhorn Cabin Tract is an unincorporated Westmere name. Do not match a similarly named street in Larkhollow.",
+      "context": {
+        "zip": "99901",
+        "legal_description": "Lot 14, Elkhorn Cabin Tract",
+        "known_apn": "SYN-08-901-001101"
+      }
+    },
+    {
+      "id": "SYN-FM11-02",
+      "failure_mode_id": "FM-11",
+      "address_strings": [
+        "Windgap Summer Cabins Lot 6, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-56-901-001102"
+      ],
+      "resolution_notes": "Windgap Summer Cabins is a Tallpine tract label, not an incorporated Windgap street.",
+      "context": {
+        "zip": "99903",
+        "legal_description": "Lot 6, Windgap Summer Cabins",
+        "known_apn": "SYN-56-901-001102"
+      }
+    },
+    {
+      "id": "SYN-FM11-03",
+      "failure_mode_id": "FM-11",
+      "address_strings": [
+        "Stonebench Meadow Camp Cabin 9, Stonebench, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-30-901-001103"
+      ],
+      "resolution_notes": "Cabin 9 is a local Redbench name with no USPS street address.",
+      "context": {
+        "zip": "99905",
+        "legal_description": "Cabin 9, Stonebench Meadow Camp",
+        "known_apn": "SYN-30-901-001103"
+      }
+    },
+    {
+      "id": "SYN-FM11-04",
+      "failure_mode_id": "FM-11",
+      "address_strings": [
+        "Dryfork Pine Tract Lot 21, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-49-901-001104"
+      ],
+      "resolution_notes": "Dryfork Pine Tract never entered the postal street file. Join the county subdivision layer.",
+      "context": {
+        "zip": "99907",
+        "legal_description": "Lot 21, Dryfork Pine Tract",
+        "known_apn": "SYN-49-901-001104"
+      }
+    },
+    {
+      "id": "SYN-FM11-05",
+      "failure_mode_id": "FM-11",
+      "address_strings": [
+        "Highmesa Rim Cabins Lot 3, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-35-901-001105"
+      ],
+      "resolution_notes": "Highmesa Rim Cabins is unincorporated. Fuzzy matching to a town road is a failure.",
+      "context": {
+        "zip": "99909",
+        "legal_description": "Lot 3, Highmesa Rim Cabins",
+        "known_apn": "SYN-35-901-001105"
+      }
+    },
+    {
+      "id": "SYN-FM11-06",
+      "failure_mode_id": "FM-11",
+      "address_strings": [
+        "Cedarcut Overlook Tract Cabin 12, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "resolved_to_parcels",
+      "expected_parcel_ids": [
+        "SYN-16-901-001106"
+      ],
+      "resolution_notes": "Cabin 12 of Cedarcut Overlook Tract is identified by tract and cabin number, not by a city street.",
+      "context": {
+        "zip": "99911",
+        "legal_description": "Cabin 12, Cedarcut Overlook Tract",
+        "known_apn": "SYN-16-901-001106"
+      }
+    },
+    {
+      "id": "SYN-FM12-01",
+      "failure_mode_id": "FM-12",
+      "address_strings": [
+        "91010 Main Street, Westmere, CO 99901"
+      ],
+      "county": "Westmere",
+      "state": "CO",
+      "expected_outcome": "ambiguous_needs_parcel_key",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Main Street exists in the town of Westmere and in unincorporated Westmere County. Without APN, return the candidate set.",
+      "context": {
+        "zip": "99901"
+      }
+    },
+    {
+      "id": "SYN-FM12-02",
+      "failure_mode_id": "FM-12",
+      "address_strings": [
+        "91010 Main Street, Elkbench, WY 99903"
+      ],
+      "county": "Tallpine",
+      "state": "WY",
+      "expected_outcome": "ambiguous_needs_parcel_key",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Elkbench and a neighboring Tallpine hamlet both have Main Street with overlapping house numbers.",
+      "context": {
+        "zip": "99903"
+      }
+    },
+    {
+      "id": "SYN-FM12-03",
+      "failure_mode_id": "FM-12",
+      "address_strings": [
+        "91010 County Road 1, Redmesa, MT 99905"
+      ],
+      "county": "Redbench",
+      "state": "MT",
+      "expected_outcome": "ambiguous_needs_parcel_key",
+      "expected_parcel_ids": [],
+      "resolution_notes": "County Road 1 is reused in Redbench County and in the town of Redmesa. City-only matching picks the town copy.",
+      "context": {
+        "zip": "99905"
+      }
+    },
+    {
+      "id": "SYN-FM12-04",
+      "failure_mode_id": "FM-12",
+      "address_strings": [
+        "91010 Center Street, Dryfork, UT 99907"
+      ],
+      "county": "Dryfork",
+      "state": "UT",
+      "expected_outcome": "ambiguous_needs_parcel_key",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Center Street is duplicated across Dryfork town and Cabinridge. Require county or APN before choosing.",
+      "context": {
+        "zip": "99907"
+      }
+    },
+    {
+      "id": "SYN-FM12-05",
+      "failure_mode_id": "FM-12",
+      "address_strings": [
+        "91010 Highway 9, Highmesa, NM 99909"
+      ],
+      "county": "Highmesa",
+      "state": "NM",
+      "expected_outcome": "ambiguous_needs_parcel_key",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Highway 9 names both a Highmesa town street and an unincorporated county segment with the same house number.",
+      "context": {
+        "zip": "99909"
+      }
+    },
+    {
+      "id": "SYN-FM12-06",
+      "failure_mode_id": "FM-12",
+      "address_strings": [
+        "91010 Park Road, Cedarcut, ID 99911"
+      ],
+      "county": "Cedarcut",
+      "state": "ID",
+      "expected_outcome": "ambiguous_needs_parcel_key",
+      "expected_parcel_ids": [],
+      "resolution_notes": "Park Road exists in Cedarcut town and on the unincorporated bench. A population-ranked geocoder guesses the town.",
+      "context": {
+        "zip": "99911"
+      }
+    }
+  ]
+}

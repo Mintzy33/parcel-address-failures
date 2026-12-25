@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Twelve ways US street-address geocoders fail on rural, unincorporated, and mountain-west parcels",
+  "modes": [
+    {
+      "id": "FM-01",
+      "slug": "county-road-state-highway-alias",
+      "title": "County-road versus state-highway aliases",
+      "severity": "high",
+      "symptoms": [
+        "The same situs is submitted once as County Road 18 and once as CO-18 or SH-18.",
+        "A geocoder returns two distinct points, or no match, because the street tokens differ.",
+        "Emergency, underwriting, and assessor systems disagree on the canonical road name."
+      ],
+      "why_naive_geocoders_fail": "Street-name indexes treat County Road 18, CR 18, CO-18, and State Highway 18 as unrelated strings. Abbreviation expansion does not encode the local alias graph that rural counties actually use.",
+      "parcel_first_resolution_rule": "Resolve the candidate set from county parcel geometry and the assessor situs, then accept any documented alias of that parcel road. Do not require the submitted street token to equal a single TIGER primary name."
+    },
+    {
+      "id": "FM-02",
+      "slug": "vanity-city-usps-zip-mismatch",
+      "title": "Vanity city versus USPS ZIP mismatch",
+      "severity": "high",
+      "symptoms": [
+        "The city line names a nearby resort or postal town that is not the situs community.",
+        "The ZIP belongs to a different post office than the vanity city implies.",
+        "A city-biased geocoder drops the point inside municipal limits that do not contain the parcel."
+      ],
+      "why_naive_geocoders_fail": "Most parsers trust the city token as a hard filter. Mountain-west mailing addresses routinely use a vanity city for recognition while USPS routes the ZIP to another office, so the city string is not a jurisdiction key.",
+      "parcel_first_resolution_rule": "Treat city as a weak hint. Bind ZIP, county, and parcel situs first, then record the vanity city as a mailing or marketing label rather than as the containing place."
+    },
+    {
+      "id": "FM-03",
+      "slug": "multi-parcel-tract",
+      "title": "Multi-parcel tracts under one situs label",
+      "severity": "critical",
+      "symptoms": [
+        "One ranch, farm, or cabin-tract address covers two or more APNs.",
+        "A geocoder returns a single rooftop or interpolated point for the whole holding.",
+        "Downstream exposure, tax, or ownership joins silently drop sibling parcels."
+      ],
+      "why_naive_geocoders_fail": "Address geocoders are built to emit one coordinate for one street address. They have no model of a situs label that legally spans multiple assessment parcels.",
+      "parcel_first_resolution_rule": "When the situs or account address maps to a tract, return every current APN in that tract. A single lat/lon is not a successful parcel resolution."
+    },
+    {
+      "id": "FM-04",
+      "slug": "unaddressed-vacant-new-build",
+      "title": "Unaddressed vacant and new-build parcels",
+      "severity": "critical",
+      "symptoms": [
+        "The parcel has an APN and legal description but no assigned street number.",
+        "Inputs arrive as 0, TBD, vacant land, or a road name with no house number.",
+        "A geocoder interpolates a neighbor number or snaps to the road centroid."
+      ],
+      "why_naive_geocoders_fail": "Interpolation assumes a numbered situs on a ranged street segment. Vacant land and new builds often exist on the assessment roll before addressing authorities assign a number.",
+      "parcel_first_resolution_rule": "If no situs number has been assigned, keep the record unresolved at street level and identify the parcel by APN, legal description, or geometry. Never invent a house number."
+    },
+    {
+      "id": "FM-05",
+      "slug": "po-box-situs-confusion",
+      "title": "PO Box versus situs confusion",
+      "severity": "critical",
+      "symptoms": [
+        "The only submitted address is a PO Box or rural route box.",
+        "A geocoder places the risk at the post office or ZIP centroid.",
+        "Mailing city and ZIP are treated as the insured location."
+      ],
+      "why_naive_geocoders_fail": "PO Boxes are valid USPS delivery points and therefore look like successful geocodes. They are mailing locations, not situs, and they carry no parcel geometry.",
+      "parcel_first_resolution_rule": "Reject a PO Box as a situs key. Require a parcel identifier, legal description, or a true situs address before attaching location-based attributes."
+    },
+    {
+      "id": "FM-06",
+      "slug": "fractional-lot-block-rural",
+      "title": "Fractional and lot-block rural addressing",
+      "severity": "medium",
+      "symptoms": [
+        "The location is given as Lot 4 Block 2, or as a PLSS fraction such as N1/2 of SW1/4.",
+        "A parser treats Lot 4 as house number 4 or drops the fraction tokens.",
+        "Two lots on the same named tract collapse to one geocode."
+      ],
+      "why_naive_geocoders_fail": "USPS-style parsers expect a primary number plus street. Rural and mountain filings still locate property by lot, block, tract, and Public Land Survey fractions that are not street addresses.",
+      "parcel_first_resolution_rule": "Parse lot, block, tract, and PLSS fractions as legal-description keys and join them to the assessment parcel. Do not coerce those tokens into a house number."
+    },
+    {
+      "id": "FM-07",
+      "slug": "stale-assessor-roll-lag",
+      "title": "Stale assessor roll lag",
+      "severity": "high",
+      "symptoms": [
+        "The submitted address matches last year situs, which a split, merge, or readdress retired.",
+        "A newly assigned number is missing from the geocoder street range.",
+        "Owner, situs, or APN on the roll lags the recorded plat or addressing order."
+      ],
+      "why_naive_geocoders_fail": "Geocoders and cached parcel joins often freeze a situs string from the last bulk roll. Rural splits, annexations, and addressing projects update the ground truth months before every consumer refreshes.",
+      "parcel_first_resolution_rule": "Prefer the current APN and the latest addressing action over a historical situs string. If the submitted address is superseded, return the successor parcel set and mark the old string stale."
+    },
+    {
+      "id": "FM-08",
+      "slug": "private-drive-easement",
+      "title": "Private-drive and easement addressing",
+      "severity": "high",
+      "symptoms": [
+        "Access is a named private drive, lane, or easement absent from public street lists.",
+        "A geocoder snaps the point to the nearest county road or highway.",
+        "The rooftop sits hundreds of meters from the public-road match."
+      ],
+      "why_naive_geocoders_fail": "Reference street networks privilege publicly maintained roads. Private drives and access easements that carry the only usable situs name are missing, unnamed, or collapsed onto the connecting public road.",
+      "parcel_first_resolution_rule": "Match the private-drive situs to the parcel access geometry and APN. A nearest-public-road snap is a failed resolution for location-sensitive use."
+    },
+    {
+      "id": "FM-09",
+      "slug": "directional-prefix-drift",
+      "title": "Directional and prefix drift",
+      "severity": "medium",
+      "symptoms": [
+        "The same road appears as N County Road 5, County Road 5 N, and CR 5.",
+        "A quadrant prefix is dropped, moved, or applied on the wrong side of a section line.",
+        "North and South segments of a numbered county road collapse or swap."
+      ],
+      "why_naive_geocoders_fail": "Directional tokens are optional in many rural grids and are stored inconsistently as prefixes, suffixes, or omitted range attributes. Naive normalization either discards them or treats each spelling as a different street.",
+      "parcel_first_resolution_rule": "Normalize directionals only inside the county grid rules for that road, then confirm the parcel lies on the matching segment. A directional mismatch is not cured by string equality alone."
+    },
+    {
+      "id": "FM-10",
+      "slug": "boundary-straddling-parcel",
+      "title": "Boundary-straddling parcels",
+      "severity": "critical",
+      "symptoms": [
+        "A single APN crosses a county, municipal, or ZIP boundary.",
+        "The city or ZIP on the address selects the wrong side of the line.",
+        "Tax, peril, or jurisdiction attributes flip depending on the geocoded point."
+      ],
+      "why_naive_geocoders_fail": "A geocoder emits one point and then point-in-polygon joins that point to one jurisdiction. The assessment parcel, not the interpolated point, is the unit that can legally straddle a boundary.",
+      "parcel_first_resolution_rule": "Resolve the APN first and retain every jurisdiction that intersects the parcel polygon. Do not assign a straddling parcel from the city string or from a single rooftop point."
+    },
+    {
+      "id": "FM-11",
+      "slug": "unincorporated-tract-cabin-naming",
+      "title": "Unincorporated tract and cabin naming",
+      "severity": "medium",
+      "symptoms": [
+        "The location is a tract or cabin name plus a lot, with no USPS street address.",
+        "A geocoder matches a similarly named road or subdivision inside a nearby town.",
+        "Seasonal cabins share a tract label that never entered the street network."
+      ],
+      "why_naive_geocoders_fail": "Unincorporated mountain tracts often use local names that are meaningful to residents and assessors but absent from postal and TIGER street files. Fuzzy name matching then leaks into incorporated places.",
+      "parcel_first_resolution_rule": "Join tract and cabin names to the county subdivision or assessment layer. Require county context, and do not accept an incorporated street match for an unincorporated tract label."
+    },
+    {
+      "id": "FM-12",
+      "slug": "duplicate-street-names-overlapping-jurisdictions",
+      "title": "Duplicate street names across overlapping jurisdictions",
+      "severity": "high",
+      "symptoms": [
+        "Main Street, County Road 1, or a numbered highway name exists in the city, the unincorporated county, and a neighboring town.",
+        "House numbers overlap across those copies.",
+        "Without county or APN, the geocoder returns the highest-population duplicate."
+      ],
+      "why_naive_geocoders_fail": "Street-name uniqueness is local. Overlapping city, county, and postal geographies reuse the same short names, and a geocoder that ranks by population or edit distance will pick the wrong duplicate.",
+      "parcel_first_resolution_rule": "Disambiguate duplicate street names with county, APN, or parcel geometry before scoring string similarity. If those keys are absent, return an ambiguous candidate set rather than a single guess."
+    }
+  ]
+}
